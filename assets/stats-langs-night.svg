@@ -1,0 +1,38 @@
+<svg width="290" height="196" viewBox="0 0 290 196" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Top Languages">
+  <defs>
+    
+    <style>
+      text {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      }
+      .mono {
+        font-family: ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, monospace;
+      }
+    </style>
+
+    <clipPath id="barClip">
+      <rect x="20" y="48" width="242" height="10"/>
+    </clipPath>
+  </defs>
+  <g transform="translate(4, 4)">
+  <rect x="0.75" y="0.75" width="280.5" height="186.5" fill="#111C33" stroke="#223457" stroke-width="1.5"/>
+  <rect x="0" y="0" width="48" height="3" fill="#38BDF8"/>
+  <text x="20" y="30" class="mono" font-size="10.5" font-weight="700" letter-spacing="1.1" fill="#94A3B8">TOP LANGUAGES</text>
+
+  <rect x="20" y="48" width="242" height="10" fill="#1A2742"/>
+  <g clip-path="url(#barClip)">
+    <rect x="20.0" y="48.0" width="198.2" height="10.0" fill="#FFFFFF"/>
+    <rect x="218.2" y="48.0" width="23.7" height="10.0" fill="#38BDF8"/>
+    <rect x="241.9" y="48.0" width="12.4" height="10.0" fill="#FFE600"/>
+    <rect x="254.3" y="48.0" width="7.7" height="10.0" fill="#818CF8"/>
+    <rect x="-40" y="48" width="55" height="10" fill="#FFFFFF" opacity="0.24">
+      <animate attributeName="x" values="-40;282" dur="3.8s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+
+  <rect x="21" y="76" width="7" height="7" fill="#FFFFFF"/><text x="36" y="84" font-size="12.5" font-weight="600" fill="#F8FAFC">JavaScript</text><text x="262" y="84" text-anchor="end" class="mono" font-size="11.5" fill="#94A3B8">81.9%</text>
+  <rect x="21" y="100" width="7" height="7" fill="#38BDF8"/><text x="36" y="108" font-size="12.5" font-weight="600" fill="#F8FAFC">TypeScript</text><text x="262" y="108" text-anchor="end" class="mono" font-size="11.5" fill="#94A3B8">9.8%</text>
+  <rect x="21" y="124" width="7" height="7" fill="#FFE600"/><text x="36" y="132" font-size="12.5" font-weight="600" fill="#F8FAFC">PHP</text><text x="262" y="132" text-anchor="end" class="mono" font-size="11.5" fill="#94A3B8">5.1%</text>
+  <rect x="21" y="148" width="7" height="7" fill="#818CF8"/><text x="36" y="156" font-size="12.5" font-weight="600" fill="#F8FAFC">Python</text><text x="262" y="156" text-anchor="end" class="mono" font-size="11.5" fill="#94A3B8">2.1%</text>
+  </g>
+</svg>

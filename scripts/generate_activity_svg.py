@@ -18,7 +18,8 @@ from typing import Any, Dict, List, Tuple
 USERNAME = os.environ.get("GITHUB_USERNAME", "DStacyy")
 TOKEN = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN") or ""
 
-CARD_W, CARD_H = 285, 190
+CARD_W, CARD_H = 290, 196
+CARD_PAD = 4
 
 THEMES: Dict[str, Dict[str, Any]] = {
     "day": {
@@ -259,18 +260,21 @@ def build_streak_card(stats: Dict[str, Any], theme_name: str) -> str:
     streak_ratio = min(1.0, (cur_streak / max(7.0, float(max_streak or 7)))) if cur_streak > 0 else 0.15
     ring_offset = ring_c * (1.0 - streak_ratio)
 
+    cw, ch = CARD_W - CARD_PAD * 2, CARD_H - CARD_PAD * 2
     return f"""<svg width="{CARD_W}" height="{CARD_H}" viewBox="0 0 {CARD_W} {CARD_H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GitHub Activity Streak">
   <defs>{FONT_STYLE}  </defs>
-  <rect x="0.75" y="0.75" width="{CARD_W - 1.5}" height="{CARD_H - 1.5}" rx="14" fill="{t['bg_card']}" stroke="{t['border']}" stroke-width="1.5"/>
+  <g transform="translate({CARD_PAD}, {CARD_PAD})">
+  <rect x="0.75" y="0.75" width="{cw - 1.5}" height="{ch - 1.5}" fill="{t['bg_card']}" stroke="{t['border']}" stroke-width="1.5"/>
+  <rect x="0" y="0" width="48" height="3" fill="{t['pulse']}"/>
   <text x="20" y="30" class="mono" font-size="10.5" font-weight="700" letter-spacing="1.1" fill="{t['text_muted']}">ACTIVITY STREAK</text>
-  <circle cx="{CARD_W - 22}" cy="26" r="3.8" fill="{t['pulse']}">
+  <rect x="{cw - 24}" y="22" width="6" height="6" fill="{t['pulse']}">
     <animate attributeName="opacity" values="0.35;1;0.35" dur="2.4s" repeatCount="indefinite"/>
-  </circle>
+  </rect>
 
   <g transform="translate(68, 92)">
     <circle cx="0" cy="0" r="{ring_r:.0f}" fill="none" stroke="{t['bar_bg']}" stroke-width="6.5"/>
     <circle cx="0" cy="0" r="{ring_r:.0f}" fill="none" stroke="{t['pulse']}" stroke-width="6.5"
-            stroke-linecap="round" stroke-dasharray="{ring_c:.1f}" stroke-dashoffset="{ring_offset:.1f}"
+            stroke-linecap="butt" stroke-dasharray="{ring_c:.1f}" stroke-dashoffset="{ring_offset:.1f}"
             transform="rotate(-90)">
       <animate attributeName="stroke-dashoffset" values="{ring_c:.1f};{ring_offset:.1f}" dur="1.4s" fill="freeze" calcMode="spline" keySplines="0.22 1 0.36 1"/>
     </circle>
@@ -284,8 +288,9 @@ def build_streak_card(stats: Dict[str, Any], theme_name: str) -> str:
   <text x="128" y="120" font-size="11" fill="{t['text_muted']}">Contributions</text>
   <text x="128" y="140" font-size="18" font-weight="800" fill="{t['text_main']}">{total_contrib:,}</text>
 
-  <line x1="20" y1="158" x2="{CARD_W - 20}" y2="158" stroke="{t['grid']}" stroke-width="1"/>
+  <line x1="20" y1="158" x2="{cw - 20}" y2="158" stroke="{t['grid']}" stroke-width="1"/>
   <text x="20" y="176" class="mono" font-size="10" fill="{t['text_muted']}">@{esc(USERNAME)} · {updated}</text>
+  </g>
 </svg>
 """
 
@@ -314,6 +319,7 @@ def build_flow_card(stats: Dict[str, Any], theme_name: str) -> str:
         for frac in (0.0, 0.5, 1.0)
     )
 
+    cw, ch = CARD_W - CARD_PAD * 2, CARD_H - CARD_PAD * 2
     return f"""<svg width="{CARD_W}" height="{CARD_H}" viewBox="0 0 {CARD_W} {CARD_H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="30-Day Commit Flow">
   <defs>
     {FONT_STYLE}
@@ -334,9 +340,11 @@ def build_flow_card(stats: Dict[str, Any], theme_name: str) -> str:
       <stop offset="100%" stop-color="{t['pulse_glow']}" stop-opacity="0"/>
     </radialGradient>
   </defs>
-  <rect x="0.75" y="0.75" width="{CARD_W - 1.5}" height="{CARD_H - 1.5}" rx="14" fill="{t['bg_card']}" stroke="{t['border']}" stroke-width="1.5"/>
+  <g transform="translate({CARD_PAD}, {CARD_PAD})">
+  <rect x="0.75" y="0.75" width="{cw - 1.5}" height="{ch - 1.5}" fill="{t['bg_card']}" stroke="{t['border']}" stroke-width="1.5"/>
+  <rect x="0" y="0" width="48" height="3" fill="{t['pulse_glow']}"/>
   <text x="20" y="30" class="mono" font-size="10.5" font-weight="700" letter-spacing="1.1" fill="{t['text_muted']}">30-DAY COMMIT FLOW</text>
-  <text x="{CARD_W - 20}" y="30" text-anchor="end" class="mono" font-size="10" fill="{t['text_muted']}">peak {max(series)}/d</text>
+  <text x="{cw - 20}" y="30" text-anchor="end" class="mono" font-size="10" fill="{t['text_muted']}">peak {max(series)}/d</text>
 
 {grid_lines}
   <path d="{area_d}" fill="url(#areaGrad)"/>
@@ -350,7 +358,8 @@ def build_flow_card(stats: Dict[str, Any], theme_name: str) -> str:
   </g>
 
   <text x="20" y="174" class="mono" font-size="10" fill="{t['text_muted']}">30d ago</text>
-  <text x="{CARD_W - 20}" y="174" text-anchor="end" class="mono" font-size="10" fill="{t['text_muted']}">today</text>
+  <text x="{cw - 20}" y="174" text-anchor="end" class="mono" font-size="10" fill="{t['text_muted']}">today</text>
+  </g>
 </svg>
 """
 
@@ -361,7 +370,8 @@ def build_langs_card(stats: Dict[str, Any], theme_name: str) -> str:
     lang_sum = sum(v for _, v in top_langs) or 1
     palette = t["lang_palette"]
 
-    bx0, by0, bw, bh = 20.0, 48.0, 245.0, 10.0
+    cw, ch = CARD_W - CARD_PAD * 2, CARD_H - CARD_PAD * 2
+    bx0, by0, bw, bh = 20.0, 48.0, cw - 40.0, 10.0
     bar_rects = []
     rows = []
     cx = bx0
@@ -376,22 +386,24 @@ def build_langs_card(stats: Dict[str, Any], theme_name: str) -> str:
 
         ry = 84 + idx * 24
         rows.append(
-            f'  <circle cx="25" cy="{ry - 4}" r="4" fill="{col}"/>'
-            f'<text x="37" y="{ry}" font-size="12.5" font-weight="600" fill="{t["text_main"]}">{esc(lang_name)}</text>'
-            f'<text x="{CARD_W - 20}" y="{ry}" text-anchor="end" class="mono" font-size="11.5" fill="{t["text_muted"]}">{pct:.1f}%</text>'
+            f'  <rect x="21" y="{ry - 8}" width="7" height="7" fill="{col}"/>'
+            f'<text x="36" y="{ry}" font-size="12.5" font-weight="600" fill="{t["text_main"]}">{esc(lang_name)}</text>'
+            f'<text x="{cw - 20}" y="{ry}" text-anchor="end" class="mono" font-size="11.5" fill="{t["text_muted"]}">{pct:.1f}%</text>'
         )
 
     return f"""<svg width="{CARD_W}" height="{CARD_H}" viewBox="0 0 {CARD_W} {CARD_H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Top Languages">
   <defs>
     {FONT_STYLE}
     <clipPath id="barClip">
-      <rect x="{bx0:.0f}" y="{by0:.0f}" width="{bw:.0f}" height="{bh:.0f}" rx="5" ry="5"/>
+      <rect x="{bx0:.0f}" y="{by0:.0f}" width="{bw:.0f}" height="{bh:.0f}"/>
     </clipPath>
   </defs>
-  <rect x="0.75" y="0.75" width="{CARD_W - 1.5}" height="{CARD_H - 1.5}" rx="14" fill="{t['bg_card']}" stroke="{t['border']}" stroke-width="1.5"/>
+  <g transform="translate({CARD_PAD}, {CARD_PAD})">
+  <rect x="0.75" y="0.75" width="{cw - 1.5}" height="{ch - 1.5}" fill="{t['bg_card']}" stroke="{t['border']}" stroke-width="1.5"/>
+  <rect x="0" y="0" width="48" height="3" fill="{palette[1]}"/>
   <text x="20" y="30" class="mono" font-size="10.5" font-weight="700" letter-spacing="1.1" fill="{t['text_muted']}">TOP LANGUAGES</text>
 
-  <rect x="{bx0:.0f}" y="{by0:.0f}" width="{bw:.0f}" height="{bh:.0f}" rx="5" ry="5" fill="{t['bar_bg']}"/>
+  <rect x="{bx0:.0f}" y="{by0:.0f}" width="{bw:.0f}" height="{bh:.0f}" fill="{t['bar_bg']}"/>
   <g clip-path="url(#barClip)">
 {chr(10).join(bar_rects)}
     <rect x="{bx0 - 60:.0f}" y="{by0:.0f}" width="55" height="{bh:.0f}" fill="#FFFFFF" opacity="0.24">
@@ -400,6 +412,7 @@ def build_langs_card(stats: Dict[str, Any], theme_name: str) -> str:
   </g>
 
 {chr(10).join(rows)}
+  </g>
 </svg>
 """
 
@@ -414,9 +427,9 @@ def main() -> None:
     assets_dir.mkdir(parents=True, exist_ok=True)
 
     for theme in ("day", "night"):
-        (assets_dir / f"activity-streak-{theme}.svg").write_text(build_streak_card(stats, theme), encoding="utf-8")
-        (assets_dir / f"activity-flow-{theme}.svg").write_text(build_flow_card(stats, theme), encoding="utf-8")
-        (assets_dir / f"activity-langs-{theme}.svg").write_text(build_langs_card(stats, theme), encoding="utf-8")
+        (assets_dir / f"stats-streak-{theme}.svg").write_text(build_streak_card(stats, theme), encoding="utf-8")
+        (assets_dir / f"stats-flow-{theme}.svg").write_text(build_flow_card(stats, theme), encoding="utf-8")
+        (assets_dir / f"stats-langs-{theme}.svg").write_text(build_langs_card(stats, theme), encoding="utf-8")
 
     print(f"Generated 6 responsive activity SVGs in {assets_dir} (source={stats['source']})")
 

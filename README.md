@@ -28,8 +28,8 @@ Software Engineering student at **SMK Negeri Mojoagung** with a strong curiosity
 
 <div align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-night.svg?v=2">
-  <img src="./assets/divider-day.svg?v=2" width="100%" alt="">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-static-night.svg">
+  <img src="./assets/divider-static-day.svg" width="100%" alt="">
 </picture>
 </div>
 
@@ -37,27 +37,27 @@ Software Engineering student at **SMK Negeri Mojoagung** with a strong curiosity
 
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/role-backend-night.svg">
-    <img src="./assets/role-backend-day.svg" width="205" alt="Backend Developer">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/role-sharp-backend-night.svg">
+    <img src="./assets/role-sharp-backend-day.svg" width="210" alt="Backend Developer">
   </picture>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/role-designer-night.svg">
-    <img src="./assets/role-designer-day.svg" width="205" alt="Graphic Designer">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/role-sharp-designer-night.svg">
+    <img src="./assets/role-sharp-designer-day.svg" width="210" alt="Graphic Designer">
   </picture>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/role-enthusiast-night.svg">
-    <img src="./assets/role-enthusiast-day.svg" width="205" alt="Tech Enthusiast">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/role-sharp-enthusiast-night.svg">
+    <img src="./assets/role-sharp-enthusiast-day.svg" width="210" alt="Tech Enthusiast">
   </picture>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/role-consultant-night.svg">
-    <img src="./assets/role-consultant-day.svg" width="205" alt="Device Consultant">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/role-sharp-consultant-night.svg">
+    <img src="./assets/role-sharp-consultant-day.svg" width="210" alt="Device Consultant">
   </picture>
 </div>
 
 <div align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-night.svg?v=2">
-  <img src="./assets/divider-day.svg?v=2" width="100%" alt="">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-static-night.svg">
+  <img src="./assets/divider-static-day.svg" width="100%" alt="">
 </picture>
 </div>
 
@@ -149,8 +149,8 @@ Software Engineering student at **SMK Negeri Mojoagung** with a strong curiosity
 
 <div align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-night.svg?v=2">
-  <img src="./assets/divider-day.svg?v=2" width="100%" alt="">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-static-night.svg">
+  <img src="./assets/divider-static-day.svg" width="100%" alt="">
 </picture>
 </div>
 
@@ -159,30 +159,30 @@ Software Engineering student at **SMK Negeri Mojoagung** with a strong curiosity
 <div align="center">
   <a href="https://github.com/DStacyy/Yao">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/project-yao-night.svg?v=2">
-      <img src="./assets/project-yao-day.svg?v=2" width="340" alt="Yao — Local MP3 Audio Player">
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/card-yao-night.svg">
+      <img src="./assets/card-yao-day.svg" width="348" alt="Yao — Local MP3 Audio Player">
     </picture>
   </a>
   <a href="https://github.com/DStacyy/Zai">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/project-zai-night.svg?v=2">
-      <img src="./assets/project-zai-day.svg?v=2" width="340" alt="Zai — Local MP4 Video Player">
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/card-zai-night.svg">
+      <img src="./assets/card-zai-day.svg" width="348" alt="Zai — Local MP4 Video Player">
     </picture>
   </a>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/project-reichat-night.svg?v=2">
-    <img src="./assets/project-reichat-day.svg?v=2" width="340" alt="Rei Chat — Interactive Desktop Companion">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/card-reichat-night.svg">
+    <img src="./assets/card-reichat-day.svg" width="348" alt="Rei Chat — Interactive Desktop Companion">
   </picture>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/project-scraping-night.svg?v=2">
-    <img src="./assets/project-scraping-day.svg?v=2" width="340" alt="Data Scraping Pipelines">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/card-scraping-night.svg">
+    <img src="./assets/card-scraping-day.svg" width="348" alt="Data Scraping Pipelines">
   </picture>
 </div>
 
 <div align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-night.svg?v=2">
-  <img src="./assets/divider-day.svg?v=2" width="100%" alt="">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-static-night.svg">
+  <img src="./assets/divider-static-day.svg" width="100%" alt="">
 </picture>
 </div>
 
@@ -190,23 +190,23 @@ Software Engineering student at **SMK Negeri Mojoagung** with a strong curiosity
 
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/activity-streak-night.svg">
-    <img src="./assets/activity-streak-day.svg" width="275" alt="GitHub Activity Streak">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/stats-streak-night.svg">
+    <img src="./assets/stats-streak-day.svg" width="280" alt="GitHub Activity Streak">
   </picture>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/activity-flow-night.svg">
-    <img src="./assets/activity-flow-day.svg" width="275" alt="30-Day Commit Flow">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/stats-flow-night.svg">
+    <img src="./assets/stats-flow-day.svg" width="280" alt="30-Day Commit Flow">
   </picture>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/activity-langs-night.svg">
-    <img src="./assets/activity-langs-day.svg" width="275" alt="Top Languages">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/stats-langs-night.svg">
+    <img src="./assets/stats-langs-day.svg" width="280" alt="Top Languages">
   </picture>
 </div>
 
 <div align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-night.svg?v=2">
-  <img src="./assets/divider-day.svg?v=2" width="100%" alt="">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-static-night.svg">
+  <img src="./assets/divider-static-day.svg" width="100%" alt="">
 </picture>
 </div>
 
