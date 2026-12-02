@@ -1,0 +1,116 @@
+<svg width="900" height="225" viewBox="0 0 900 225" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GitHub Activity and Streak for DStacyy">
+  <defs>
+    <linearGradient id="areaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#0D1424" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="flowStroke" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#CBD5E1" stop-opacity="0.7"/>
+      <stop offset="50%" stop-color="#FFE600" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#CBD5E1" stop-opacity="0.7"/>
+      <animate attributeName="x1" values="-100%;100%" dur="4.5s" repeatCount="indefinite"/>
+      <animate attributeName="x2" values="0%;200%" dur="4.5s" repeatCount="indefinite"/>
+    </linearGradient>
+
+    <radialGradient id="beadGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFE600" stop-opacity="1"/>
+      <stop offset="45%" stop-color="#38BDF8" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+
+    <clipPath id="barClip">
+      <rect x="305" y="174" width="558" height="10" rx="5" ry="5"/>
+    </clipPath>
+
+    <style>
+      text {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      }
+      .mono {
+        font-family: ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, monospace;
+      }
+    </style>
+  </defs>
+
+  <!-- Outer container -->
+  <rect x="0.75" y="0.75" width="898.5" height="223.5" rx="14" ry="14" fill="#0D1424" stroke="#1F2F4D" stroke-width="1.5"/>
+
+  <!-- Left Panel: Streak & Contribution Metrics -->
+  <rect x="18" y="18" width="262" height="189" rx="10" fill="#111B30" stroke="#1F2F4D" stroke-width="1"/>
+
+  <text x="36" y="42" font-size="11" font-weight="700" letter-spacing="1.2" fill="#94A3B8">ACTIVITY STREAK</text>
+  <!-- Live fluid indicator dot -->
+  <circle cx="258" cy="38" r="4" fill="#FFE600">
+    <animate attributeName="opacity" values="0.35;1;0.35" dur="2.4s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Animated Streak Ring -->
+  <g transform="translate(76, 100)">
+    <circle cx="0" cy="0" r="32" fill="none" stroke="#1A2742" stroke-width="6"/>
+    <circle cx="0" cy="0" r="32" fill="none" stroke="#FFE600" stroke-width="6"
+            stroke-linecap="round" stroke-dasharray="201.1" stroke-dashoffset="170.9"
+            transform="rotate(-90)">
+      <animate attributeName="stroke-dashoffset" values="201.1;170.9" dur="1.4s" fill="freeze" calcMode="spline" keySplines="0.22 1 0.36 1"/>
+    </circle>
+    <text x="0" y="5" text-anchor="middle" font-size="22" font-weight="800" fill="#F8FAFC">0</text>
+    <text x="0" y="18" text-anchor="middle" font-size="9" font-weight="600" fill="#94A3B8">DAYS</text>
+  </g>
+
+  <!-- Secondary metrics right of ring -->
+  <text x="132" y="84" font-size="10.5" fill="#94A3B8">Longest Streak</text>
+  <text x="132" y="102" font-size="17" font-weight="700" fill="#F8FAFC">1 <tspan font-size="11" font-weight="500" fill="#94A3B8">days</tspan></text>
+
+  <text x="132" y="126" font-size="10.5" fill="#94A3B8">Contributions</text>
+  <text x="132" y="144" font-size="17" font-weight="700" fill="#F8FAFC">6</text>
+
+  <!-- Footer tag inside left card -->
+  <line x1="36" y1="164" x2="262" y2="164" stroke="#1B2942" stroke-width="1"/>
+  <text x="36" y="186" class="mono" font-size="10" fill="#94A3B8">@DStacyy · synced 02 Dec 2026</text>
+
+  <!-- Right Panel: 30-Day Fluid Activity Sparkline -->
+  <text x="305" y="38" font-size="11" font-weight="700" letter-spacing="1.2" fill="#94A3B8">30-DAY COMMIT FLOW</text>
+  <text x="863" y="38" text-anchor="end" class="mono" font-size="10.5" fill="#94A3B8">peak 3/day</text>
+
+  <!-- Chart Grid -->
+    <line x1="305" y1="56.0" x2="863" y2="56.0" stroke="#1B2942" stroke-width="1" stroke-dasharray="3 4"/>
+    <line x1="305" y1="97.0" x2="863" y2="97.0" stroke="#1B2942" stroke-width="1" stroke-dasharray="3 4"/>
+    <line x1="305" y1="138.0" x2="863" y2="138.0" stroke="#1B2942" stroke-width="1" stroke-dasharray="3 4"/>
+
+  <!-- Smooth Area Fill -->
+  <path d="M 305.0,87.3 C 308.2,95.1 317.8,130.1 324.2,134.0 C 330.7,137.9 337.1,110.7 343.5,110.7 C 349.9,110.7 356.3,130.1 362.7,134.0 C 369.1,137.9 375.6,134.0 382.0,134.0 C 388.4,134.0 394.8,145.7 401.2,134.0 C 407.6,122.3 414.0,64.0 420.4,64.0 C 426.9,64.0 433.3,122.3 439.7,134.0 C 446.1,145.7 452.5,134.0 458.9,134.0 C 465.3,134.0 471.8,134.0 478.2,134.0 C 484.6,134.0 491.0,134.0 497.4,134.0 C 503.8,134.0 510.2,134.0 516.7,134.0 C 523.1,134.0 529.5,134.0 535.9,134.0 C 542.3,134.0 548.7,134.0 555.1,134.0 C 561.6,134.0 568.0,134.0 574.4,134.0 C 580.8,134.0 587.2,134.0 593.6,134.0 C 600.0,134.0 606.4,134.0 612.9,134.0 C 619.3,134.0 625.7,134.0 632.1,134.0 C 638.5,134.0 644.9,134.0 651.3,134.0 C 657.8,134.0 664.2,134.0 670.6,134.0 C 677.0,134.0 683.4,134.0 689.8,134.0 C 696.2,134.0 702.7,134.0 709.1,134.0 C 715.5,134.0 721.9,134.0 728.3,134.0 C 734.7,134.0 741.1,134.0 747.6,134.0 C 754.0,134.0 760.4,134.0 766.8,134.0 C 773.2,134.0 779.6,134.0 786.0,134.0 C 792.4,134.0 798.9,134.0 805.3,134.0 C 811.7,134.0 818.1,134.0 824.5,134.0 C 830.9,134.0 837.3,134.0 843.8,134.0 C 850.2,134.0 859.8,134.0 863.0,134.0 L 863.0,138.0 L 305.0,138.0 Z" fill="url(#areaGrad)"/>
+
+  <!-- Base Sparkline + Animated Flowing Gradient Stroke -->
+  <path id="activityCurve" d="M 305.0,87.3 C 308.2,95.1 317.8,130.1 324.2,134.0 C 330.7,137.9 337.1,110.7 343.5,110.7 C 349.9,110.7 356.3,130.1 362.7,134.0 C 369.1,137.9 375.6,134.0 382.0,134.0 C 388.4,134.0 394.8,145.7 401.2,134.0 C 407.6,122.3 414.0,64.0 420.4,64.0 C 426.9,64.0 433.3,122.3 439.7,134.0 C 446.1,145.7 452.5,134.0 458.9,134.0 C 465.3,134.0 471.8,134.0 478.2,134.0 C 484.6,134.0 491.0,134.0 497.4,134.0 C 503.8,134.0 510.2,134.0 516.7,134.0 C 523.1,134.0 529.5,134.0 535.9,134.0 C 542.3,134.0 548.7,134.0 555.1,134.0 C 561.6,134.0 568.0,134.0 574.4,134.0 C 580.8,134.0 587.2,134.0 593.6,134.0 C 600.0,134.0 606.4,134.0 612.9,134.0 C 619.3,134.0 625.7,134.0 632.1,134.0 C 638.5,134.0 644.9,134.0 651.3,134.0 C 657.8,134.0 664.2,134.0 670.6,134.0 C 677.0,134.0 683.4,134.0 689.8,134.0 C 696.2,134.0 702.7,134.0 709.1,134.0 C 715.5,134.0 721.9,134.0 728.3,134.0 C 734.7,134.0 741.1,134.0 747.6,134.0 C 754.0,134.0 760.4,134.0 766.8,134.0 C 773.2,134.0 779.6,134.0 786.0,134.0 C 792.4,134.0 798.9,134.0 805.3,134.0 C 811.7,134.0 818.1,134.0 824.5,134.0 C 830.9,134.0 837.3,134.0 843.8,134.0 C 850.2,134.0 859.8,134.0 863.0,134.0" fill="none" stroke="url(#flowStroke)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Fluid Glowing Pulse Bead travelling smoothly along the curve -->
+  <g>
+    <circle r="10" fill="url(#beadGlow)" opacity="0.9"/>
+    <circle r="3.2" fill="#FFE600"/>
+    <animateMotion dur="5.2s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines="0.4 0 0.2 1">
+      <mpath href="#activityCurve"/>
+    </animateMotion>
+  </g>
+
+  <!-- Bottom-Right: Top Languages Stacked Bar -->
+  <text x="305" y="164" font-size="11" font-weight="700" letter-spacing="1.2" fill="#94A3B8">TOP LANGUAGES</text>
+  <rect x="305" y="174" width="558" height="10" rx="5" ry="5" fill="#1A2742"/>
+  <g clip-path="url(#barClip)">
+      <rect x="305.0" y="174.0" width="458.7" height="10.0" fill="#FFFFFF"/>
+      <rect x="763.7" y="174.0" width="54.8" height="10.0" fill="#38BDF8"/>
+      <rect x="818.5" y="174.0" width="28.6" height="10.0" fill="#FFE600"/>
+      <rect x="847.1" y="174.0" width="9.8" height="10.0" fill="#818CF8"/>
+      <rect x="856.9" y="174.0" width="6.1" height="10.0" fill="#64748B"/>
+    <!-- Subtle fluid sheen gliding across language bar -->
+    <rect x="215" y="174" width="80" height="10" fill="#FFFFFF" opacity="0.22">
+      <animate attributeName="x" values="215;903" dur="4.2s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+
+  <!-- Language Legend -->
+    <circle cx="309.0" cy="201" r="3.5" fill="#FFFFFF"/><text x="317.0" y="205" font-size="11" fill="#94A3B8">JavaScript 82%</text>
+    <circle cx="428.2" cy="201" r="3.5" fill="#38BDF8"/><text x="436.2" y="205" font-size="11" fill="#94A3B8">TypeScript 10%</text>
+    <circle cx="547.4" cy="201" r="3.5" fill="#FFE600"/><text x="555.4" y="205" font-size="11" fill="#94A3B8">PHP 5%</text>
+    <circle cx="635.4" cy="201" r="3.5" fill="#818CF8"/><text x="643.4" y="205" font-size="11" fill="#94A3B8">Python 2%</text>
+    <circle cx="723.4" cy="201" r="3.5" fill="#64748B"/><text x="731.4" y="205" font-size="11" fill="#94A3B8">CSS 1%</text>
+</svg>
