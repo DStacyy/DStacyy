@@ -28,8 +28,8 @@ Software Engineering student at **SMK Negeri Mojoagung** with a strong curiosity
 
 <div align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-night.svg">
-  <img src="./assets/divider-day.svg" width="100%" alt="">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-night.svg?v=2">
+  <img src="./assets/divider-day.svg?v=2" width="100%" alt="">
 </picture>
 </div>
 
@@ -56,8 +56,8 @@ Software Engineering student at **SMK Negeri Mojoagung** with a strong curiosity
 
 <div align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-night.svg">
-  <img src="./assets/divider-day.svg" width="100%" alt="">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-night.svg?v=2">
+  <img src="./assets/divider-day.svg?v=2" width="100%" alt="">
 </picture>
 </div>
 
@@ -149,8 +149,8 @@ Software Engineering student at **SMK Negeri Mojoagung** with a strong curiosity
 
 <div align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-night.svg">
-  <img src="./assets/divider-day.svg" width="100%" alt="">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-night.svg?v=2">
+  <img src="./assets/divider-day.svg?v=2" width="100%" alt="">
 </picture>
 </div>
 
@@ -159,30 +159,30 @@ Software Engineering student at **SMK Negeri Mojoagung** with a strong curiosity
 <div align="center">
   <a href="https://github.com/DStacyy/Yao">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/project-yao-night.svg">
-      <img src="./assets/project-yao-day.svg" width="340" alt="Yao — Local MP3 Audio Player">
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/project-yao-night.svg?v=2">
+      <img src="./assets/project-yao-day.svg?v=2" width="340" alt="Yao — Local MP3 Audio Player">
     </picture>
   </a>
   <a href="https://github.com/DStacyy/Zai">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/project-zai-night.svg">
-      <img src="./assets/project-zai-day.svg" width="340" alt="Zai — Local MP4 Video Player">
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/project-zai-night.svg?v=2">
+      <img src="./assets/project-zai-day.svg?v=2" width="340" alt="Zai — Local MP4 Video Player">
     </picture>
   </a>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/project-reichat-night.svg">
-    <img src="./assets/project-reichat-day.svg" width="340" alt="Rei Chat — Interactive Desktop Companion">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/project-reichat-night.svg?v=2">
+    <img src="./assets/project-reichat-day.svg?v=2" width="340" alt="Rei Chat — Interactive Desktop Companion">
   </picture>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/project-scraping-night.svg">
-    <img src="./assets/project-scraping-day.svg" width="340" alt="Data Scraping Pipelines">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/project-scraping-night.svg?v=2">
+    <img src="./assets/project-scraping-day.svg?v=2" width="340" alt="Data Scraping Pipelines">
   </picture>
 </div>
 
 <div align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-night.svg">
-  <img src="./assets/divider-day.svg" width="100%" alt="">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-night.svg?v=2">
+  <img src="./assets/divider-day.svg?v=2" width="100%" alt="">
 </picture>
 </div>
 
@@ -205,8 +205,8 @@ Software Engineering student at **SMK Negeri Mojoagung** with a strong curiosity
 
 <div align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-night.svg">
-  <img src="./assets/divider-day.svg" width="100%" alt="">
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/divider-night.svg?v=2">
+  <img src="./assets/divider-day.svg?v=2" width="100%" alt="">
 </picture>
 </div>
 
