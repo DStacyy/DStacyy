@@ -1,12 +1,9 @@
-"""Generate Day and Night GitHub Activity & Streak chart SVGs for DStacyy.
+"""Generate 3 responsive Day & Night GitHub Activity chart SVGs for DStacyy.
 
-Fetches live contribution data via GitHub GraphQL API (when GITHUB_TOKEN / GH_TOKEN
-is provided, e.g. inside GitHub Actions) and falls back to public GitHub REST API
-(repos + public events) when run locally without a token.
-
-Outputs:
-  - assets/activity-day.svg
-  - assets/activity-night.svg
+Outputs (individual cards so GitHub <div align="center"> wraps them on mobile):
+  - assets/activity-streak-{day,night}.svg
+  - assets/activity-flow-{day,night}.svg
+  - assets/activity-langs-{day,night}.svg
 """
 
 from __future__ import annotations
@@ -14,7 +11,6 @@ from __future__ import annotations
 import datetime as dt
 import json
 import os
-import urllib.error
 import urllib.request
 from pathlib import Path
 from typing import Any, Dict, List, Tuple
@@ -22,44 +18,49 @@ from typing import Any, Dict, List, Tuple
 USERNAME = os.environ.get("GITHUB_USERNAME", "DStacyy")
 TOKEN = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN") or ""
 
-W, H = 900, 225
+CARD_W, CARD_H = 285, 190
 
-THEMES: Dict[str, Dict[str, str]] = {
+THEMES: Dict[str, Dict[str, Any]] = {
     "day": {
-        "bg": "#F8FAFC",
         "bg_card": "#FFFFFF",
-        "border": "#D8E2EE",
-        "accent": "#0D1424",
+        "border": "#D4E0EC",
         "accent_soft": "#243B61",
-        "pulse": "#38BDF8",
-        "pulse_glow": "#0EA5E9",
-        "yellow": "#EAB308",
+        "pulse": "#0284C7",
+        "pulse_glow": "#38BDF8",
         "text_main": "#0D1424",
         "text_muted": "#52627A",
         "grid": "#E4ECF5",
         "area_top": "#0D1424",
-        "area_bot": "#F8FAFC",
+        "area_bot": "#FFFFFF",
         "bar_bg": "#E6EEF7",
-        "lang_palette": ["#0D1424", "#2563EB", "#0EA5E9", "#64748B", "#94A3B8"],
+        "lang_palette": ["#0D1424", "#0284C7", "#4F46E5", "#64748B", "#94A3B8"],
     },
     "night": {
-        "bg": "#0D1424",
-        "bg_card": "#111B30",
-        "border": "#1F2F4D",
-        "accent": "#FFFFFF",
+        "bg_card": "#111C33",
+        "border": "#223457",
         "accent_soft": "#CBD5E1",
         "pulse": "#FFE600",
         "pulse_glow": "#38BDF8",
-        "yellow": "#FFE600",
         "text_main": "#F8FAFC",
         "text_muted": "#94A3B8",
         "grid": "#1B2942",
         "area_top": "#38BDF8",
-        "area_bot": "#0D1424",
+        "area_bot": "#111C33",
         "bar_bg": "#1A2742",
         "lang_palette": ["#FFFFFF", "#38BDF8", "#FFE600", "#818CF8", "#64748B"],
     },
 }
+
+FONT_STYLE = """
+    <style>
+      text {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      }
+      .mono {
+        font-family: ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, monospace;
+      }
+    </style>
+"""
 
 
 def http_json(url: str, method: str = "GET", body: Dict[str, Any] | None = None, token: str = "") -> Any:
@@ -78,7 +79,6 @@ def http_json(url: str, method: str = "GET", body: Dict[str, Any] | None = None,
 
 
 def compute_streaks(days: List[Tuple[str, int]]) -> Tuple[int, int]:
-    """Compute (current_streak, longest_streak) from ordered [(YYYY-MM-DD, count), ...]."""
     longest = 0
     run = 0
     for _, cnt in days:
@@ -89,7 +89,6 @@ def compute_streaks(days: List[Tuple[str, int]]) -> Tuple[int, int]:
         else:
             run = 0
 
-    # Current streak: allow today to be 0 if yesterday had activity
     current = 0
     idx = len(days) - 1
     if idx >= 0 and days[idx][1] == 0:
@@ -169,7 +168,6 @@ def fetch_graphql_stats() -> Dict[str, Any] | None:
 
 
 def fetch_public_rest_stats() -> Dict[str, Any]:
-    """Fallback using public GitHub REST API (no token required)."""
     lang_totals: Dict[str, int] = {}
     daily_counts: Dict[str, int] = {}
     today = dt.date.today()
@@ -222,7 +220,6 @@ def fetch_public_rest_stats() -> Dict[str, Any]:
 
 
 def smooth_curve_path(points: List[Tuple[float, float]]) -> str:
-    """Create a smooth Catmull-Rom-like quadratic/cubic SVG path through points."""
     if not points:
         return ""
     if len(points) == 1:
@@ -250,176 +247,159 @@ def esc(text: str) -> str:
     )
 
 
-def build_activity_svg(stats: Dict[str, Any], theme_name: str) -> str:
+def build_streak_card(stats: Dict[str, Any], theme_name: str) -> str:
     t = THEMES[theme_name]
-    is_night = theme_name == "night"
-
-    series: List[int] = stats["daily_series"] or [0] * 30
-    max_val = max(max(series), 1)
-    total_contrib = stats["total_contributions"]
     cur_streak = stats["current_streak"]
     max_streak = stats["longest_streak"]
-    top_langs: List[Tuple[str, int]] = stats["top_languages"]
-    lang_sum = sum(v for _, v in top_langs) or 1
+    total_contrib = stats["total_contributions"]
+    updated = dt.datetime.now(dt.timezone.utc).strftime("%d %b %Y")
 
-    # Sparkline area geometry (right-top panel)
-    gx0, gy0, gw, gh = 305.0, 56.0, 558.0, 82.0
+    ring_r = 34.0
+    ring_c = 2.0 * 3.14159 * ring_r
+    streak_ratio = min(1.0, (cur_streak / max(7.0, float(max_streak or 7)))) if cur_streak > 0 else 0.15
+    ring_offset = ring_c * (1.0 - streak_ratio)
+
+    return f"""<svg width="{CARD_W}" height="{CARD_H}" viewBox="0 0 {CARD_W} {CARD_H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GitHub Activity Streak">
+  <defs>{FONT_STYLE}  </defs>
+  <rect x="0.75" y="0.75" width="{CARD_W - 1.5}" height="{CARD_H - 1.5}" rx="14" fill="{t['bg_card']}" stroke="{t['border']}" stroke-width="1.5"/>
+  <text x="20" y="30" class="mono" font-size="10.5" font-weight="700" letter-spacing="1.1" fill="{t['text_muted']}">ACTIVITY STREAK</text>
+  <circle cx="{CARD_W - 22}" cy="26" r="3.8" fill="{t['pulse']}">
+    <animate attributeName="opacity" values="0.35;1;0.35" dur="2.4s" repeatCount="indefinite"/>
+  </circle>
+
+  <g transform="translate(68, 92)">
+    <circle cx="0" cy="0" r="{ring_r:.0f}" fill="none" stroke="{t['bar_bg']}" stroke-width="6.5"/>
+    <circle cx="0" cy="0" r="{ring_r:.0f}" fill="none" stroke="{t['pulse']}" stroke-width="6.5"
+            stroke-linecap="round" stroke-dasharray="{ring_c:.1f}" stroke-dashoffset="{ring_offset:.1f}"
+            transform="rotate(-90)">
+      <animate attributeName="stroke-dashoffset" values="{ring_c:.1f};{ring_offset:.1f}" dur="1.4s" fill="freeze" calcMode="spline" keySplines="0.22 1 0.36 1"/>
+    </circle>
+    <text x="0" y="6" text-anchor="middle" font-size="23" font-weight="800" fill="{t['text_main']}">{cur_streak}</text>
+    <text x="0" y="20" text-anchor="middle" font-size="9" font-weight="700" fill="{t['text_muted']}">DAYS</text>
+  </g>
+
+  <text x="128" y="76" font-size="11" fill="{t['text_muted']}">Longest Streak</text>
+  <text x="128" y="96" font-size="18" font-weight="800" fill="{t['text_main']}">{max_streak} <tspan font-size="11.5" font-weight="500" fill="{t['text_muted']}">days</tspan></text>
+
+  <text x="128" y="120" font-size="11" fill="{t['text_muted']}">Contributions</text>
+  <text x="128" y="140" font-size="18" font-weight="800" fill="{t['text_main']}">{total_contrib:,}</text>
+
+  <line x1="20" y1="158" x2="{CARD_W - 20}" y2="158" stroke="{t['grid']}" stroke-width="1"/>
+  <text x="20" y="176" class="mono" font-size="10" fill="{t['text_muted']}">@{esc(USERNAME)} · {updated}</text>
+</svg>
+"""
+
+
+def build_flow_card(stats: Dict[str, Any], theme_name: str) -> str:
+    t = THEMES[theme_name]
+    is_night = theme_name == "night"
+    series: List[int] = stats["daily_series"] or [0] * 30
+    max_val = max(max(series), 1)
+
+    gx0, gy0, gw, gh = 20.0, 52.0, 245.0, 96.0
     n = len(series)
     pts: List[Tuple[float, float]] = []
     for i, val in enumerate(series):
         x = gx0 + (i / max(1, n - 1)) * gw
-        # Keep baseline slightly elevated if all 0 so the fluid wave still looks clean
-        ratio = val / max_val if max(series) > 0 else 0.12
-        y = gy0 + gh - (ratio * (gh - 12.0)) - 4.0
+        ratio = val / max_val if max(series) > 0 else 0.14
+        y = gy0 + gh - (ratio * (gh - 14.0)) - 5.0
         pts.append((x, y))
 
     line_d = smooth_curve_path(pts)
     area_d = f"{line_d} L {pts[-1][0]:.1f},{gy0 + gh:.1f} L {pts[0][0]:.1f},{gy0 + gh:.1f} Z"
 
-    # Horizontal dashed grid lines
     grid_lines = "\n".join(
-        f'    <line x1="{gx0:.0f}" y1="{gy0 + gh * frac:.1f}" x2="{gx0 + gw:.0f}" y2="{gy0 + gh * frac:.1f}" '
+        f'  <line x1="{gx0:.0f}" y1="{gy0 + gh * frac:.1f}" x2="{gx0 + gw:.0f}" y2="{gy0 + gh * frac:.1f}" '
         f'stroke="{t["grid"]}" stroke-width="1" stroke-dasharray="3 4"/>'
         for frac in (0.0, 0.5, 1.0)
     )
 
-    # Top languages stacked bar + legend (bottom-right panel)
-    bx0, by0, bw, bh = 305.0, 174.0, 558.0, 10.0
-    bar_rects = []
-    legend_items = []
-    cx = bx0
-    lx = bx0
-    palette = t["lang_palette"]
-    for idx, (lang_name, size) in enumerate(top_langs):
-        pct = (size / lang_sum) * 100.0
-        seg_w = max(4.0, (size / lang_sum) * bw)
-        if idx == len(top_langs) - 1:
-            seg_w = max(0.0, (bx0 + bw) - cx)
-        col = palette[idx % len(palette)]
-        bar_rects.append(
-            f'      <rect x="{cx:.1f}" y="{by0:.1f}" width="{seg_w:.1f}" height="{bh:.1f}" fill="{col}"/>'
-        )
-        cx += seg_w
-        label = f"{esc(lang_name)} {pct:.0f}%"
-        legend_items.append(
-            f'    <circle cx="{lx + 4:.1f}" cy="201" r="3.5" fill="{col}"/>'
-            f'<text x="{lx + 12:.1f}" y="205" font-size="11" fill="{t["text_muted"]}">{label}</text>'
-        )
-        lx += max(88.0, len(label) * 6.8 + 24.0)
-
-    # Streak ring progress (left card)
-    ring_r = 32.0
-    ring_c = 2.0 * 3.14159 * ring_r
-    streak_ratio = min(1.0, (cur_streak / max(7.0, float(max_streak or 7)))) if cur_streak > 0 else 0.15
-    ring_offset = ring_c * (1.0 - streak_ratio)
-
-    updated = dt.datetime.now(dt.timezone.utc).strftime("%d %b %Y")
-
-    return f"""<svg width="{W}" height="{H}" viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="GitHub Activity and Streak for {esc(USERNAME)}">
+    return f"""<svg width="{CARD_W}" height="{CARD_H}" viewBox="0 0 {CARD_W} {CARD_H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="30-Day Commit Flow">
   <defs>
+    {FONT_STYLE}
     <linearGradient id="areaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="{t['area_top']}" stop-opacity="{'0.34' if is_night else '0.18'}"/>
       <stop offset="100%" stop-color="{t['area_bot']}" stop-opacity="0"/>
     </linearGradient>
-
     <linearGradient id="flowStroke" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="{t['accent_soft']}" stop-opacity="0.7"/>
       <stop offset="50%" stop-color="{t['pulse']}" stop-opacity="1"/>
       <stop offset="100%" stop-color="{t['accent_soft']}" stop-opacity="0.7"/>
-      <animate attributeName="x1" values="-100%;100%" dur="4.5s" repeatCount="indefinite"/>
-      <animate attributeName="x2" values="0%;200%" dur="4.5s" repeatCount="indefinite"/>
+      <animate attributeName="x1" values="-100%;100%" dur="4.2s" repeatCount="indefinite"/>
+      <animate attributeName="x2" values="0%;200%" dur="4.2s" repeatCount="indefinite"/>
     </linearGradient>
-
     <radialGradient id="beadGlow" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="{t['pulse']}" stop-opacity="1"/>
       <stop offset="45%" stop-color="{t['pulse_glow']}" stop-opacity="0.45"/>
       <stop offset="100%" stop-color="{t['pulse_glow']}" stop-opacity="0"/>
     </radialGradient>
-
-    <clipPath id="barClip">
-      <rect x="{bx0:.0f}" y="{by0:.0f}" width="{bw:.0f}" height="{bh:.0f}" rx="5" ry="5"/>
-    </clipPath>
-
-    <style>
-      text {{
-        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      }}
-      .mono {{
-        font-family: ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, monospace;
-      }}
-    </style>
   </defs>
+  <rect x="0.75" y="0.75" width="{CARD_W - 1.5}" height="{CARD_H - 1.5}" rx="14" fill="{t['bg_card']}" stroke="{t['border']}" stroke-width="1.5"/>
+  <text x="20" y="30" class="mono" font-size="10.5" font-weight="700" letter-spacing="1.1" fill="{t['text_muted']}">30-DAY COMMIT FLOW</text>
+  <text x="{CARD_W - 20}" y="30" text-anchor="end" class="mono" font-size="10" fill="{t['text_muted']}">peak {max(series)}/d</text>
 
-  <!-- Outer container -->
-  <rect x="0.75" y="0.75" width="{W - 1.5}" height="{H - 1.5}" rx="14" ry="14" fill="{t['bg']}" stroke="{t['border']}" stroke-width="1.5"/>
-
-  <!-- Left Panel: Streak & Contribution Metrics -->
-  <rect x="18" y="18" width="262" height="189" rx="10" fill="{t['bg_card']}" stroke="{t['border']}" stroke-width="1"/>
-
-  <text x="36" y="42" font-size="11" font-weight="700" letter-spacing="1.2" fill="{t['text_muted']}">ACTIVITY STREAK</text>
-  <!-- Live fluid indicator dot -->
-  <circle cx="258" cy="38" r="4" fill="{t['pulse']}">
-    <animate attributeName="opacity" values="0.35;1;0.35" dur="2.4s" repeatCount="indefinite"/>
-  </circle>
-
-  <!-- Animated Streak Ring -->
-  <g transform="translate(76, 100)">
-    <circle cx="0" cy="0" r="{ring_r:.0f}" fill="none" stroke="{t['bar_bg']}" stroke-width="6"/>
-    <circle cx="0" cy="0" r="{ring_r:.0f}" fill="none" stroke="{t['pulse']}" stroke-width="6"
-            stroke-linecap="round" stroke-dasharray="{ring_c:.1f}" stroke-dashoffset="{ring_offset:.1f}"
-            transform="rotate(-90)">
-      <animate attributeName="stroke-dashoffset" values="{ring_c:.1f};{ring_offset:.1f}" dur="1.4s" fill="freeze" calcMode="spline" keySplines="0.22 1 0.36 1"/>
-    </circle>
-    <text x="0" y="5" text-anchor="middle" font-size="22" font-weight="800" fill="{t['text_main']}">{cur_streak}</text>
-    <text x="0" y="18" text-anchor="middle" font-size="9" font-weight="600" fill="{t['text_muted']}">DAYS</text>
-  </g>
-
-  <!-- Secondary metrics right of ring -->
-  <text x="132" y="84" font-size="10.5" fill="{t['text_muted']}">Longest Streak</text>
-  <text x="132" y="102" font-size="17" font-weight="700" fill="{t['text_main']}">{max_streak} <tspan font-size="11" font-weight="500" fill="{t['text_muted']}">days</tspan></text>
-
-  <text x="132" y="126" font-size="10.5" fill="{t['text_muted']}">Contributions</text>
-  <text x="132" y="144" font-size="17" font-weight="700" fill="{t['text_main']}">{total_contrib:,}</text>
-
-  <!-- Footer tag inside left card -->
-  <line x1="36" y1="164" x2="262" y2="164" stroke="{t['grid']}" stroke-width="1"/>
-  <text x="36" y="186" class="mono" font-size="10" fill="{t['text_muted']}">@{esc(USERNAME)} · synced {updated}</text>
-
-  <!-- Right Panel: 30-Day Fluid Activity Sparkline -->
-  <text x="305" y="38" font-size="11" font-weight="700" letter-spacing="1.2" fill="{t['text_muted']}">30-DAY COMMIT FLOW</text>
-  <text x="863" y="38" text-anchor="end" class="mono" font-size="10.5" fill="{t['text_muted']}">peak {max(series)}/day</text>
-
-  <!-- Chart Grid -->
 {grid_lines}
-
-  <!-- Smooth Area Fill -->
   <path d="{area_d}" fill="url(#areaGrad)"/>
-
-  <!-- Base Sparkline + Animated Flowing Gradient Stroke -->
   <path id="activityCurve" d="{line_d}" fill="none" stroke="url(#flowStroke)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-
-  <!-- Fluid Glowing Pulse Bead travelling smoothly along the curve -->
   <g>
-    <circle r="10" fill="url(#beadGlow)" opacity="0.9"/>
-    <circle r="3.2" fill="{t['pulse']}"/>
-    <animateMotion dur="5.2s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines="0.4 0 0.2 1">
+    <circle r="9" fill="url(#beadGlow)" opacity="0.9"/>
+    <circle r="3" fill="{t['pulse']}"/>
+    <animateMotion dur="4.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines="0.4 0 0.2 1">
       <mpath href="#activityCurve"/>
     </animateMotion>
   </g>
 
-  <!-- Bottom-Right: Top Languages Stacked Bar -->
-  <text x="305" y="164" font-size="11" font-weight="700" letter-spacing="1.2" fill="{t['text_muted']}">TOP LANGUAGES</text>
+  <text x="20" y="174" class="mono" font-size="10" fill="{t['text_muted']}">30d ago</text>
+  <text x="{CARD_W - 20}" y="174" text-anchor="end" class="mono" font-size="10" fill="{t['text_muted']}">today</text>
+</svg>
+"""
+
+
+def build_langs_card(stats: Dict[str, Any], theme_name: str) -> str:
+    t = THEMES[theme_name]
+    top_langs: List[Tuple[str, int]] = stats["top_languages"]
+    lang_sum = sum(v for _, v in top_langs) or 1
+    palette = t["lang_palette"]
+
+    bx0, by0, bw, bh = 20.0, 48.0, 245.0, 10.0
+    bar_rects = []
+    rows = []
+    cx = bx0
+    for idx, (lang_name, size) in enumerate(top_langs[:4]):
+        pct = (size / lang_sum) * 100.0
+        seg_w = max(5.0, (size / lang_sum) * bw)
+        if idx == len(top_langs[:4]) - 1:
+            seg_w = max(0.0, (bx0 + bw) - cx)
+        col = palette[idx % len(palette)]
+        bar_rects.append(f'    <rect x="{cx:.1f}" y="{by0:.1f}" width="{seg_w:.1f}" height="{bh:.1f}" fill="{col}"/>')
+        cx += seg_w
+
+        ry = 84 + idx * 24
+        rows.append(
+            f'  <circle cx="25" cy="{ry - 4}" r="4" fill="{col}"/>'
+            f'<text x="37" y="{ry}" font-size="12.5" font-weight="600" fill="{t["text_main"]}">{esc(lang_name)}</text>'
+            f'<text x="{CARD_W - 20}" y="{ry}" text-anchor="end" class="mono" font-size="11.5" fill="{t["text_muted"]}">{pct:.1f}%</text>'
+        )
+
+    return f"""<svg width="{CARD_W}" height="{CARD_H}" viewBox="0 0 {CARD_W} {CARD_H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Top Languages">
+  <defs>
+    {FONT_STYLE}
+    <clipPath id="barClip">
+      <rect x="{bx0:.0f}" y="{by0:.0f}" width="{bw:.0f}" height="{bh:.0f}" rx="5" ry="5"/>
+    </clipPath>
+  </defs>
+  <rect x="0.75" y="0.75" width="{CARD_W - 1.5}" height="{CARD_H - 1.5}" rx="14" fill="{t['bg_card']}" stroke="{t['border']}" stroke-width="1.5"/>
+  <text x="20" y="30" class="mono" font-size="10.5" font-weight="700" letter-spacing="1.1" fill="{t['text_muted']}">TOP LANGUAGES</text>
+
   <rect x="{bx0:.0f}" y="{by0:.0f}" width="{bw:.0f}" height="{bh:.0f}" rx="5" ry="5" fill="{t['bar_bg']}"/>
   <g clip-path="url(#barClip)">
 {chr(10).join(bar_rects)}
-    <!-- Subtle fluid sheen gliding across language bar -->
-    <rect x="{bx0 - 90:.0f}" y="{by0:.0f}" width="80" height="{bh:.0f}" fill="#FFFFFF" opacity="0.22">
-      <animate attributeName="x" values="{bx0 - 90:.0f};{bx0 + bw + 40:.0f}" dur="4.2s" repeatCount="indefinite"/>
+    <rect x="{bx0 - 60:.0f}" y="{by0:.0f}" width="55" height="{bh:.0f}" fill="#FFFFFF" opacity="0.24">
+      <animate attributeName="x" values="{bx0 - 60:.0f};{bx0 + bw + 20:.0f}" dur="3.8s" repeatCount="indefinite"/>
     </rect>
   </g>
 
-  <!-- Language Legend -->
-{chr(10).join(legend_items)}
+{chr(10).join(rows)}
 </svg>
 """
 
@@ -434,9 +414,11 @@ def main() -> None:
     assets_dir.mkdir(parents=True, exist_ok=True)
 
     for theme in ("day", "night"):
-        out = assets_dir / f"activity-{theme}.svg"
-        out.write_text(build_activity_svg(stats, theme), encoding="utf-8")
-        print(f"Generated {out} ({out.stat().st_size / 1024:.1f} KB, source={stats['source']})")
+        (assets_dir / f"activity-streak-{theme}.svg").write_text(build_streak_card(stats, theme), encoding="utf-8")
+        (assets_dir / f"activity-flow-{theme}.svg").write_text(build_flow_card(stats, theme), encoding="utf-8")
+        (assets_dir / f"activity-langs-{theme}.svg").write_text(build_langs_card(stats, theme), encoding="utf-8")
+
+    print(f"Generated 6 responsive activity SVGs in {assets_dir} (source={stats['source']})")
 
 
 if __name__ == "__main__":

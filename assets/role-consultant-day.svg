@@ -1,0 +1,22 @@
+<svg width="210" height="124" viewBox="0 0 210 124" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Device Consultant">
+  <defs>
+    <style>
+      text {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      }
+      .mono {
+        font-family: ui-monospace, SFMono-Regular, 'Cascadia Code', Consolas, monospace;
+      }
+    </style>
+  </defs>
+  <rect x="0.75" y="0.75" width="208.5" height="122.5" rx="12" fill="#FFFFFF" stroke="#D4E0EC" stroke-width="1.5"/>
+  <rect x="16" y="0.75" width="44" height="3.2" rx="1.6" fill="#CA8A04"/>
+  <rect x="16" y="16" width="32" height="32" rx="8" fill="#F1F5FA" stroke="#D4E0EC" stroke-width="1"/>
+  <g transform="translate(20, 20)"><path d="M 5,8 H 19 M 5,16 H 19" stroke="#CA8A04" stroke-width="1.8" stroke-linecap="round"/><circle cx="10" cy="8" r="2.3" fill="#FFFFFF" stroke="#CA8A04" stroke-width="1.8"/><circle cx="15" cy="16" r="2.3" fill="#FFFFFF" stroke="#CA8A04" stroke-width="1.8"/></g>
+  <circle cx="192" cy="22" r="3" fill="#CA8A04" opacity="0.75">
+    <animate attributeName="opacity" values="0.3;0.95;0.3" dur="4.1s" repeatCount="indefinite"/>
+  </circle>
+  <text x="16" y="72" font-size="14" font-weight="700" fill="#0D1424">Device Consultant</text>
+  <text x="16" y="91" font-size="11.5" fill="#475569">Helping peers pick the right</text>
+  <text x="16" y="107" font-size="11.5" fill="#475569">mice, keyboards &amp; laptops</text>
+</svg>
