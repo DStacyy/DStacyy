@@ -37,20 +37,21 @@ Software Engineering student at **SMK Negeri Mojoagung** with a strong curiosity
 
 <div align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/role-sharp-backend-night.svg">
-    <img src="./assets/role-sharp-backend-day.svg" width="210" alt="Backend Developer">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/role-wide-backend-night.svg">
+    <img src="./assets/role-wide-backend-day.svg" width="348" alt="Backend Developer">
   </picture>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/role-sharp-designer-night.svg">
-    <img src="./assets/role-sharp-designer-day.svg" width="210" alt="Graphic Designer">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/role-wide-designer-night.svg">
+    <img src="./assets/role-wide-designer-day.svg" width="348" alt="Graphic Designer">
+  </picture>
+  <br>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/role-wide-enthusiast-night.svg">
+    <img src="./assets/role-wide-enthusiast-day.svg" width="348" alt="Tech Enthusiast">
   </picture>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/role-sharp-enthusiast-night.svg">
-    <img src="./assets/role-sharp-enthusiast-day.svg" width="210" alt="Tech Enthusiast">
-  </picture>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/role-sharp-consultant-night.svg">
-    <img src="./assets/role-sharp-consultant-day.svg" width="210" alt="Device Consultant">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/role-wide-consultant-night.svg">
+    <img src="./assets/role-wide-consultant-day.svg" width="348" alt="Device Consultant">
   </picture>
 </div>
 

@@ -73,7 +73,7 @@ def build_role_card(
 ) -> str:
     t = THEMES[theme_name]
     pad = 4
-    w, h = 214, 130
+    w, h = 348, 108
     cw, ch = w - pad * 2, h - pad * 2
     acc = t[accent_key]
     icon_markup = icon_template.format(col=acc, card=t["card"])
@@ -83,14 +83,14 @@ def build_role_card(
   <g transform="translate({pad}, {pad})">
     <rect x="0.75" y="0.75" width="{cw - 1.5}" height="{ch - 1.5}" fill="{t['card']}" stroke="{t['border']}" stroke-width="1.5"/>
     <rect x="0" y="0" width="52" height="3.2" fill="{acc}"/>
-    <rect x="16" y="16" width="30" height="30" fill="{t['card_tint']}" stroke="{t['border']}" stroke-width="1"/>
-    <g transform="translate(19, 19)">{icon_markup}</g>
+    <rect x="18" y="24" width="44" height="44" fill="{t['card_tint']}" stroke="{t['border']}" stroke-width="1"/>
+    <g transform="translate(28, 34)">{icon_markup}</g>
     <rect x="{cw - 20}" y="18" width="5" height="5" fill="{acc}" opacity="0.75">
       <animate attributeName="opacity" values="0.3;0.95;0.3" dur="{pulse_dur}" repeatCount="indefinite"/>
     </rect>
-    <text x="16" y="70" font-size="14" font-weight="700" fill="{t['text_main']}">{title}</text>
-    <text x="16" y="89" font-size="11.5" fill="{t['text_sub']}">{line1}</text>
-    <text x="16" y="105" font-size="11.5" fill="{t['text_sub']}">{line2}</text>
+    <text x="78" y="40" font-size="15" font-weight="700" fill="{t['text_main']}">{title}</text>
+    <text x="78" y="60" font-size="12" fill="{t['text_sub']}">{line1}</text>
+    <text x="78" y="76" font-size="12" fill="{t['text_sub']}">{line2}</text>
   </g>
 </svg>
 """
@@ -299,7 +299,7 @@ def main() -> None:
         (assets / f"divider-static-{theme}.svg").write_text(build_divider_svg(theme), encoding="utf-8")
 
         for slug, title, l1, l2, acc, icon, dur in roles:
-            (assets / f"role-sharp-{slug}-{theme}.svg").write_text(
+            (assets / f"role-wide-{slug}-{theme}.svg").write_text(
                 build_role_card(theme, title, l1, l2, acc, icon, dur),
                 encoding="utf-8",
             )
