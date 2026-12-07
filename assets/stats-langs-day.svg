@@ -23,7 +23,7 @@
   <g clip-path="url(#barClip)">
     <rect x="20.0" y="48.0" width="149.6" height="10.0" fill="#0D1424"/>
     <rect x="169.6" y="48.0" width="54.9" height="10.0" fill="#0284C7"/>
-    <rect x="224.4" y="48.0" width="31.2" height="10.0" fill="#4F46E5"/>
+    <rect x="224.5" y="48.0" width="31.1" height="10.0" fill="#4F46E5"/>
     <rect x="255.6" y="48.0" width="6.4" height="10.0" fill="#64748B"/>
     <rect x="-40" y="48" width="55" height="10" fill="#FFFFFF" opacity="0.24">
       <animate attributeName="x" values="-40;282" dur="3.8s" repeatCount="indefinite"/>
