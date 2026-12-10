@@ -20,11 +20,11 @@
   <g transform="translate(68, 92)">
     <circle cx="0" cy="0" r="34" fill="none" stroke="#E6EEF7" stroke-width="6.5"/>
     <circle cx="0" cy="0" r="34" fill="none" stroke="#0284C7" stroke-width="6.5"
-            stroke-linecap="butt" stroke-dasharray="213.6" stroke-dashoffset="152.6"
+            stroke-linecap="butt" stroke-dasharray="213.6" stroke-dashoffset="122.1"
             transform="rotate(-90)">
-      <animate attributeName="stroke-dashoffset" values="213.6;152.6" dur="1.4s" fill="freeze" calcMode="spline" keySplines="0.22 1 0.36 1"/>
+      <animate attributeName="stroke-dashoffset" values="213.6;122.1" dur="1.4s" fill="freeze" calcMode="spline" keySplines="0.22 1 0.36 1"/>
     </circle>
-    <text x="0" y="6" text-anchor="middle" font-size="23" font-weight="800" fill="#0D1424">2</text>
+    <text x="0" y="6" text-anchor="middle" font-size="23" font-weight="800" fill="#0D1424">3</text>
     <text x="0" y="20" text-anchor="middle" font-size="9" font-weight="700" fill="#52627A">DAYS</text>
   </g>
 
@@ -32,9 +32,9 @@
   <text x="128" y="96" font-size="18" font-weight="800" fill="#0D1424">3 <tspan font-size="11.5" font-weight="500" fill="#52627A">days</tspan></text>
 
   <text x="128" y="120" font-size="11" fill="#52627A">Contributions</text>
-  <text x="128" y="140" font-size="18" font-weight="800" fill="#0D1424">1,113</text>
+  <text x="128" y="140" font-size="18" font-weight="800" fill="#0D1424">1,116</text>
 
   <line x1="20" y1="158" x2="262" y2="158" stroke="#E4ECF5" stroke-width="1"/>
-  <text x="20" y="176" class="mono" font-size="10" fill="#52627A">@DStacyy · 09 Dec 2026</text>
+  <text x="20" y="176" class="mono" font-size="10" fill="#52627A">@DStacyy · 10 Dec 2026</text>
   </g>
 </svg>
